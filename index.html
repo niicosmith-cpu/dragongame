@@ -35,18 +35,27 @@ h2{font-size:calc(var(--u)*5)}
 .big{flex:none;display:inline-block;margin-top:calc(var(--u)*1.6);padding:calc(var(--u)*1.3) calc(var(--u)*5);background:#1fa65a;box-shadow:0 calc(var(--u)*.7) 0 #0d6b38}
 .big:hover{background:#2cc872}
 #fbA{color:var(--good)}
-#edit{position:absolute;left:calc(var(--u)*1.5);bottom:calc(var(--u)*1.2);font:inherit;font-size:calc(var(--u)*1.7);color:#fff;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.5);border-radius:99px;padding:.3em 1em;cursor:pointer;opacity:.6}
-#edit:hover{opacity:1}
-#modal{position:absolute;inset:0;background:rgba(10,5,30,.88);display:flex;align-items:center;justify-content:center;padding:2%}
-#modal .box{width:100%;max-height:100%;overflow:auto;background:#241453;border:3px solid var(--accent);border-radius:16px;padding:calc(var(--u)*2)}
-#modal h2{font-size:calc(var(--u)*3.4)}
-#modal p{font-size:calc(var(--u)*1.8);margin:.3em 0}
-#modal code{background:rgba(255,255,255,.15);padding:0 .3em;border-radius:4px}
-#ta{width:100%;height:calc(var(--u)*24);font:calc(var(--u)*1.7)/1.4 Consolas,monospace;padding:10px;border-radius:10px;border:2px solid #fff;background:#120a2e;color:#fff;resize:vertical}
-#modal .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
-#modal button{font:inherit;font-weight:800;font-size:calc(var(--u)*1.9);padding:.4em 1em;border-radius:10px;border:2px solid #fff;background:var(--btn);color:#fff;cursor:pointer}
-#modal button.ok{background:#1fa65a}
-#msg{font-size:calc(var(--u)*1.8);color:var(--accent);font-weight:700}
+#fb p{font-size:calc(var(--u)*2.9)}
+#fbS{background:rgba(255,255,255,.12);border-radius:calc(var(--u)*1);padding:calc(var(--u)*.8) calc(var(--u)*1.4)}
+#fbS b{color:var(--good)}
+#fbS small{display:block;font-size:calc(var(--u)*1.9);opacity:.85;margin-bottom:.15em}
+#back{position:absolute;left:calc(var(--u)*1.5);bottom:calc(var(--u)*1.2);font:inherit;font-size:calc(var(--u)*1.7);color:#fff;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.5);border-radius:99px;padding:.3em 1em;cursor:pointer;opacity:.6}
+#back:hover{opacity:1}
+#menu{left:auto;right:2%;top:57%;transform:translateY(-50%);width:62%}
+#menu h1{font-size:calc(var(--u)*4)}
+#menu p{font-size:calc(var(--u)*2.2);margin:.2em 0}
+#modes{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:calc(var(--u)*1.4);margin-top:calc(var(--u)*1.4);max-height:calc(var(--u)*27);overflow-y:auto;padding:0 calc(var(--u)*.5) calc(var(--u)*1)}
+#modes button{font:inherit;font-weight:900;font-size:calc(var(--u)*2.6);line-height:1.12;color:#fff;background:var(--btn);border:calc(var(--u)*.4) solid #fff;border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1) calc(var(--u)*1);cursor:pointer;box-shadow:0 calc(var(--u)*.7) 0 #2a1870}
+#modes button small{display:block;margin-top:.35em;font-size:calc(var(--u)*1.8);font-weight:700;opacity:.85}
+#modes button:hover{background:var(--btn2)}
+#modes button.mix{grid-column:1/-1;background:#d4492f;box-shadow:0 calc(var(--u)*.7) 0 #8f2a14}
+#modes button.mix:hover{background:#ee5f43}
+#modes button:active{transform:translateY(4px);box-shadow:none}
+#retry,#sMenu{font:inherit;font-weight:800;font-size:calc(var(--u)*2);color:#fff;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.55);border-radius:99px;padding:.35em 1.2em;cursor:pointer}
+#retry{margin-top:calc(var(--u)*1.6)}
+#hud{z-index:5}
+#sMenu{display:block;margin:calc(var(--u)*1.4) auto 0}
+#retry:hover,#sMenu:hover{background:rgba(255,255,255,.2)}
 #pz{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);background:var(--panel);border:calc(var(--u)*.4) solid var(--accent);border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*1) calc(var(--u)*3);font-size:calc(var(--u)*3.4);font-weight:900;color:var(--accent)}
 </style>
 </head>
@@ -55,40 +64,86 @@ h2{font-size:calc(var(--u)*5)}
   <canvas id="c" width="960" height="540"></canvas>
   <div id="hud"><span id="lives"></span><span id="score"></span><span class="sp"></span><span id="prog"></span><button id="pause" aria-label="Pause">⏸</button><button id="mute" aria-label="Sound on/off">🔊</button></div>
   <div id="card" class="panel hidden"><div id="timer"><i></i></div><div id="sent"></div><div id="opts"></div></div>
-  <div id="fb" class="panel hidden"><h2 id="fbT"></h2><p>Correct answer: <b id="fbA"></b></p><p id="fbH"></p><button class="big" id="cont">Continue ▶</button></div>
+  <div id="fb" class="panel hidden"><h2 id="fbT"></h2><p>Correct answer: <b id="fbA"></b></p><p id="fbS"></p><p id="fbH"></p><button class="big" id="cont">Continue ▶</button></div>
   <div id="pz" class="hidden">⏸ Paused</div>
-  <div id="screen" class="panel"><h1 id="sT"></h1><p id="sP"></p><button class="big" id="sB"></button></div>
-  <button id="edit">✎ Editar preguntas</button>
-  <div id="modal" class="hidden"><div class="box">
-    <h2>Modo profesor: editar preguntas</h2>
-    <p>Una pregunta por línea, con este formato (use <code>___</code> para el espacio en blanco):</p>
-    <p><code>Oración con ___ | Opción correcta | Incorrecta 1 | Incorrecta 2 | Explicación breve</code></p>
-    <p>Puede poner 1 a 3 opciones incorrectas. Las líneas que empiezan con <code>#</code> se ignoran.</p>
-    <textarea id="ta" spellcheck="false"></textarea>
-    <div class="row"><button class="ok" id="apply">Aplicar y volver al juego</button><button id="reset">Restaurar las 15 de ejemplo</button><button id="close">Cerrar</button><span id="msg"></span></div>
-  </div></div>
+  <div id="menu" class="panel"><h1>🐉 Dragon Grammar Flight</h1><p id="mP"></p>
+    <div id="modes" class="hidden"></div>
+    <button id="retry" class="hidden">↻ Try loading again</button></div>
+  <div id="screen" class="panel hidden"><h1 id="sT"></h1><p id="sP"></p><button class="big" id="sB"></button><button id="sMenu">☰ Back to Topics</button></div>
+  <button id="back" class="hidden">☰ Back to Topics</button>
 </div>
 <script>
+// ======================= SETTINGS (edit here) =======================
+// Published Google Sheet (File > Share > Publish to web > CSV).
+// Columns: A Sentence (with ___) | B Correct | C Distractor 1 | D Distractor 2 | E Explanation | F Topic
+const QUESTIONS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSTZNkj8QOiFcUFnPBekuAPkHns1z7dYiD3Z7ueT9pzDfuaFgtwKqwpTWgZAjG--N5bSZ048NE_ajXz/pub?gid=0&single=true&output=csv";
+// ====================================================================
+
 const $=id=>document.getElementById(id);
-const DEFAULT=`Listen! Someone ___ at the door. | is knocking | knocks | knock | Use Present Continuous for actions happening right now.
-I usually ___ video games after school. | play | am playing | plays | Use Present Simple for habits. "Usually" shows a routine.
-Look! My brother ___ a new level right now. | is playing | plays | play | "Right now" means Present Continuous (am/is/are + verb-ing).
-She ___ photos on Instagram every weekend. | posts | is posting | post | "Every weekend" is a routine. With she, add -s: posts.
-Be quiet! The teacher ___ to us. | is talking | talks | talk | "Be quiet!" shows the action is happening now.
-My friends ___ to school by bus every day. | go | are going | goes | "Every day" is a habit. Use Present Simple: they go.
-Wait! I ___ my playlist now. | am choosing | choose | chooses | "Now" means the action is in progress: am choosing.
-He never ___ his homework on Sunday night. | does | is doing | do | "Never" shows a habit. With he, use does.
-Why are you laughing? What ___ on your phone? | are you watching | do you watch | you watch | You see the action now. Use Present Continuous.
-We ___ football on Saturdays. | play | are playing | plays | "On Saturdays" is a routine. Use Present Simple.
-Be careful! The dog ___ your pizza! | is eating | eats | eat | It is happening right now. Use is + verb-ing.
-My mum ___ in a hospital. She is a nurse. | works | is working | work | A job is a fact. Use Present Simple. With she: works.
-Sorry, I can’t talk. I ___ an online game. | am playing | play | plays | "I can’t talk" shows I am busy now. Use Present Continuous.
-Our school team ___ every Tuesday and Thursday. | trains | is training | train | "Every Tuesday and Thursday" is a routine. Use Present Simple.
-Look outside! It ___ and we can’t play. | is raining | rains | rain | "Look!" shows something happening now.`;
-function parse(t){return t.split("\n").map(l=>l.trim()).filter(l=>l&&l[0]!=="#").map(l=>{const p=l.split("|").map(s=>s.trim());if(p.length<4||!/_{2,}/.test(p[0]))return null;return{s:p[0],a:p[1],w:p.slice(2,-1).filter(Boolean).slice(0,3),e:p[p.length-1]}}).filter(q=>q&&q.a&&q.w.length)}
-let Q=parse(DEFAULT);
-try{const s=localStorage.getItem("dgf-q");if(s){const p=parse(s);if(p.length)Q=p}}catch(e){}
-const ser=()=>Q.map(q=>[q.s,q.a,...q.w,q.e].join(" | ")).join("\n");
+// ---------- questions: fallback, CSV parser, loader ----------
+const FALLBACK=[
+ {s:"My sister ___ a new smartphone.",a:"has got",w:["have got","is got"],e:"With he, she or it (my sister), use has got.",t:"Have got"},
+ {s:"Yesterday I ___ at my cousin’s party.",a:"was",w:["were","am"],e:"“Yesterday” is the past. With I, use was.",t:"Was / Were"},
+ {s:"Listen! Someone ___ at the door.",a:"is knocking",w:["knocks","knock"],e:"Use Present Continuous for actions happening right now.",t:"Present Simple vs Continuous"}
+];
+// Handles commas, escaped quotes ("") and line breaks inside double quotes; CRLF or LF; optional BOM.
+function parseCSV(text){
+  const rows=[];let row=[],f="",q=false;
+  if(text.charCodeAt(0)===0xFEFF)text=text.slice(1);
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;
+    else if(c===","){row.push(f);f=""}
+    else if(c==="\n"||c==="\r"){if(c==="\r"&&text[i+1]==="\n")i++;row.push(f);f="";rows.push(row);row=[]}
+    else f+=c;
+  }
+  if(f!==""||row.length){row.push(f);rows.push(row)}
+  return rows.filter(r=>r.some(x=>x.trim()!==""));
+}
+// rows -> questions (skips the header row; needs a ___ blank, a correct answer and at least 1 distractor)
+function rowsToQuestions(rows){
+  return rows.slice(1).map(r=>{
+    const [s,a,d1,d2,e,t]=[0,1,2,3,4,5].map(i=>(r[i]||"").replace(/\s+/g," ").trim());
+    const w=[d1,d2].filter(x=>x&&x!==a);
+    if(!/_{2,}/.test(s)||!a||!w.length)return null;
+    return{s,a,w,e,t:t||"General"};
+  }).filter(Boolean);
+}
+let ALL=[],TOPICS=[],curTopic=null,usingFallback=false;
+const ALL_KEY="__all__";
+function buildTopics(){
+  const m=new Map();
+  ALL.forEach(q=>{const k=q.t.toLowerCase();if(!m.has(k))m.set(k,{key:k,label:q.t,qs:[]});m.get(k).qs.push(q)});
+  TOPICS=[...m.values()];
+}
+function renderTopics(){
+  const box=$("modes");box.innerHTML="";
+  const n=c=>c+(c===1?" question":" questions");
+  const mk=(label,sub,key,cls)=>{const b=document.createElement("button");if(cls)b.className=cls;b.append(label);const s=document.createElement("small");s.textContent=sub;b.appendChild(s);b.onclick=()=>{curTopic=key;start()};box.appendChild(b)};
+  TOPICS.forEach(t=>mk(t.label,n(t.qs.length),t.key));
+  if(TOPICS.length>1)mk("🔀 All Topics (Mixed)",n(ALL.length),ALL_KEY,"mix");
+}
+function setMenuState(s){
+  $("mP").innerHTML=s==="loading"?"⏳ Loading questions...":s==="fallback"?"⚠️ Couldn’t load the question sheet. Playing with "+ALL.length+" sample questions.":"Choose a topic and fly over every obstacle! You have <b>3 lives</b>. Be fast!";
+  $("modes").classList.toggle("hidden",s==="loading");
+  $("retry").classList.toggle("hidden",s!=="fallback");
+}
+async function loadQuestions(){
+  setMenuState("loading");
+  let qs=null;
+  try{
+    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),10000);
+    const r=await fetch(QUESTIONS_CSV_URL,{signal:ctl.signal});
+    clearTimeout(tm);
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    qs=rowsToQuestions(parseCSV(await r.text()));
+    if(!qs.length)throw new Error("No valid rows");
+  }catch(e){console.warn("Questions CSV failed:",e);qs=null}
+  usingFallback=!qs;ALL=qs||FALLBACK;
+  buildTopics();renderTopics();setMenuState(usingFallback?"fallback":"ready");
+}
+let Q=[];
 
 // ---------- audio ----------
 let AC,muted=false;
@@ -99,24 +154,31 @@ const SFX={jump:()=>tone(300,.4,"square",.12,0,900),ok:()=>{tone(660,.12,"triang
 $("mute").onclick=()=>{muted=!muted;$("mute").textContent=muted?"🔇":"🔊";if(!muted){ac();tone(600,.1,"triangle",.15)}};
 
 // ---------- game state ----------
-const W=960,H=540,DX=220,BY=385,GY=490,TL=15,OW=[90,240,130],SPD=300;
+const W=960,H=540,DX=220,BY=385,GY=490,OW=[90,240,130],SPD=300;let TL=15;
 const cv=$("c"),ctx=cv.getContext("2d");
 let paused=false,tilt=0,state="title",lives=3,score=0,idx=0,ob=null,scroll=0,time=0,timeLeft=TL,cur=null,flame=0,shake=0,kb=0,kbC=0,dy=0,why="",lastTick=0;
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function hud(){$("lives").textContent="❤️".repeat(Math.max(lives,0))+"🖤".repeat(3-Math.max(lives,0));$("score").textContent="⭐ "+score;$("prog").textContent=(state==="title"?"":"Sentence "+Math.min(idx+1,Q.length)+"/"+Q.length)}
 function showScreen(t,p,b){$("sT").textContent=t;$("sP").innerHTML=p;$("sB").textContent=b;$("screen").classList.remove("hidden");$("card").classList.add("hidden");$("fb").classList.add("hidden")}
-function title(){setPause(false);state="title";ob=null;dy=0;kbC=0;showScreen("🐉 Dragon Grammar Flight","Choose <b>Present Simple</b> or <b>Present Continuous</b> to fly over every obstacle.<br>You have 3 lives. "+Q.length+" sentences. Be fast!","▶ Play");hud()}
-function start(){ac();setPause(false);lives=3;score=0;idx=0;flame=0;dy=0;kb=0;kbC=0;$("screen").classList.add("hidden");spawn();state="approach";hud()}
+let backArmed=false,backT=0;
+function resetBack(){clearTimeout(backT);backArmed=false;$("back").textContent="☰ Back to Topics";$("back").style.opacity=""}
+function menu(){resetBack();setPause(false);state="title";ob=null;dy=0;kb=0;kbC=0;flame=0;shake=0;["card","fb","screen"].forEach(i=>$(i).classList.add("hidden"));$("menu").classList.remove("hidden");$("back").classList.add("hidden");hud()}
+function topicLabel(){const t=TOPICS.find(t=>t.key===curTopic);return t?t.label:"All Topics (Mixed)"}
+function build(k){const t=TOPICS.find(t=>t.key===k);return shuf(t?t.qs:ALL)}
+function start(){ac();setPause(false);resetBack();Q=build(curTopic);lives=3;score=0;idx=0;flame=0;dy=0;kb=0;kbC=0;$("menu").classList.add("hidden");$("screen").classList.add("hidden");$("back").classList.remove("hidden");spawn();state="approach";hud()}
 function spawn(){ob={x:W+60,type:idx%3};hud()}
 function ask(){state="ask";cur=Q[idx];timeLeft=TL;$("sent").innerHTML=esc(cur.s).replace(/_{2,}/g,'<span class="blank"></span>');const o=$("opts");o.innerHTML="";shuf([cur.a,...cur.w]).forEach(t=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>answer(t);o.appendChild(b)});$("card").classList.remove("hidden")}
 function answer(ch){if(state!=="ask"||paused)return;$("card").classList.add("hidden");if(ch===cur.a){state="pass";score+=100+Math.ceil(timeLeft)*5;flame=.8;SFX.ok();SFX.jump()}else{state="fail";why=ch===null?"Time’s up!":"Oops!"}hud()}
-function crash(){state="crash";shake=.5;kb=45;lives--;SFX.crash();hud();$("fbT").textContent=why+" 💥";$("fbA").textContent=cur.a;$("fbH").textContent=cur.e;$("fb").classList.remove("hidden")}
+function crash(){state="crash";shake=.5;kb=45;lives--;SFX.crash();hud();$("fbT").textContent=why+" 💥";$("fbA").textContent=cur.a;$("fbS").innerHTML="<small>Correct sentence:</small>✔ "+esc(cur.s).replace(/_{2,}/g,()=>"<b>"+esc(cur.a)+"</b>");$("fbH").textContent=cur.e;$("fb").classList.remove("hidden")}
 function next(){idx++;kb=0;if(lives<=0)return end(false);if(idx>=Q.length)return end(true);spawn();state="approach"}
-function end(win){state="end";dy=0;hud();(win?SFX.win:SFX.lose)();showScreen(win?"🏆 You win!":"💀 Game over","Final score: <b>"+score+"</b> ⭐<br>"+(win?"Amazing! You answered all the sentences.":"You reached sentence "+Math.min(idx,Q.length)+" of "+Q.length+"."),"↻ Play again")}
+function end(win){state="end";dy=0;$("back").classList.add("hidden");hud();(win?SFX.win:SFX.lose)();showScreen(win?"🏆 You win!":"💀 Game over","Topic: <b>"+esc(topicLabel())+"</b><br>Final score: <b>"+score+"</b> ⭐<br>"+(win?"Amazing! You answered all the sentences.":"You reached sentence "+Math.min(idx,Q.length)+" of "+Q.length+"."),"↻ Play again")}
 $("cont").onclick=()=>{if(paused)return;$("fb").classList.add("hidden");next()};
 $("sB").onclick=start;
-addEventListener("keydown",e=>{if(!$("modal").classList.contains("hidden"))return;if(e.key==="p"||e.key==="P"){togglePause();return}if(paused)return;if(state==="ask"&&e.key>="1"&&e.key<="4"){const b=$("opts").children[+e.key-1];if(b)b.click()}else if(e.key==="Enter"&&state==="crash"){e.preventDefault();$("cont").click()}});
+$("sMenu").onclick=menu;
+$("retry").onclick=loadQuestions;
+$("back").onclick=()=>{if(backArmed){menu();return}backArmed=true;$("back").textContent="Sure? Tap again";$("back").style.opacity=1;backT=setTimeout(resetBack,2500)};
+addEventListener("keydown",e=>{if(e.key==="p"||e.key==="P"){togglePause();return}if(paused)return;if(state==="ask"&&e.key>="1"&&e.key<="4"){const b=$("opts").children[+e.key-1];if(b)b.click()}else if(e.key==="Enter"&&state==="crash"){e.preventDefault();$("cont").click()}});
 
 // ---------- update ----------
 function update(dt){
@@ -124,7 +186,7 @@ function update(dt){
   if(state==="approach"){ob.x-=SPD*dt;scroll+=SPD*dt;dy=0;if(ob.x-DX<=330)ask()}
   else if(state==="pass"){ob.x-=SPD*dt;scroll+=SPD*dt;const d=ob.x-DX,end_=-(OW[ob.type]+120),p=Math.max(0,Math.min(1,(170-d)/(170-end_)));dy=-240*Math.sin(Math.PI*p);tilt=-.3*Math.cos(Math.PI*p);if(d<=end_){dy=0;idx++;if(idx>=Q.length)end(true);else{spawn();state="approach"}}}
   else if(state==="fail"){ob.x-=SPD*dt;scroll+=SPD*dt;if(ob.x-DX<=68)crash()}
-  else if(state==="ask"){scroll+=18*dt;timeLeft-=dt;const f=Math.max(0,timeLeft/TL);const i=document.querySelector("#timer i");i.style.width=f*100+"%";i.style.background=timeLeft<5?"var(--bad)":"var(--good)";if(timeLeft<5&&Math.ceil(timeLeft)!==lastTick){lastTick=Math.ceil(timeLeft);SFX.tick()}if(timeLeft<=0)answer(null)}
+  else if(state==="ask"){scroll+=18*dt;timeLeft-=dt;const f=Math.max(0,timeLeft/TL);const i=document.querySelector("#timer i");i.style.width=f*100+"%";i.style.background=timeLeft<TL/3?"var(--bad)":"var(--good)";if(timeLeft<TL/3&&Math.ceil(timeLeft)!==lastTick){lastTick=Math.ceil(timeLeft);SFX.tick()}if(timeLeft<=0)answer(null)}
   else scroll+=18*dt;
 }
 
@@ -207,14 +269,10 @@ function draw(){
 let last=performance.now();
 function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(!paused)update(dt);draw();requestAnimationFrame(loop)}
 
-// ---------- layout + teacher mode ----------
+// ---------- layout ----------
 function fit(){const u=Math.min(innerWidth,innerHeight*16/9)/100,s=$("stage");s.style.setProperty("--u",u+"px");s.style.width=u*100+"px";s.style.height=u*56.25+"px"}
 addEventListener("resize",fit);fit();
-$("edit").onclick=()=>{title();$("ta").value=ser();$("msg").textContent="";$("modal").classList.remove("hidden")};
-$("close").onclick=()=>$("modal").classList.add("hidden");
-$("reset").onclick=()=>{$("ta").value=DEFAULT;$("msg").textContent="Ejemplos restaurados. Pulse «Aplicar» para usarlos."};
-$("apply").onclick=()=>{const p=parse($("ta").value);if(!p.length){$("msg").textContent="No encontré líneas válidas. Revise el formato (use ___ y separe con |).";return}Q=p;try{localStorage.setItem("dgf-q",$("ta").value)}catch(e){}$("modal").classList.add("hidden");title()};
-title();requestAnimationFrame(loop);
+menu();loadQuestions();requestAnimationFrame(loop);
 </script>
 </body>
 </html>
